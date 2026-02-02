@@ -1,0 +1,74 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-dark text-white">
+    <h2>Employee Directory 🧑‍💻</h2>
+  </div>
+  <div class="card-body">
+    
+    <div class="row mb-3 align-items-center">
+      <div class="col-md-8">
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Search by name, email, or employee number..."
+          [(ngModel)]="searchTerm" 
+        />
+      </div>
+      
+      <div class="col-md-4 text-end">
+        <button class="btn btn-sm" 
+                [ngClass]="{'btn-warning': !showHighEarners, 'btn-primary': showHighEarners}"
+                (click)="toggleHighEarners()">
+          {{ showHighEarners ? 'Show All Employees' : 'Toggle High Earners (Salary > $70k)' }}
+        </button>
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>No.</th>
+            <th>Full Name</th>
+            <th>Gender</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Salary</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+          <ng-container *ngFor="let emp of filteredEmployees">
+            
+            <tr *ngIf="!showHighEarners || emp.salary > 70000">
+
+              <td>{{ emp.number }}</td>
+              <td>{{ emp.fullName }}</td>
+              <td>{{ emp.gender }}</td>
+              <td>{{ emp.email }}</td>
+              
+              <td>
+                <span class="badge" 
+                      [ngClass]="{
+                          'bg-success': emp.status === 'Active', 
+                          'bg-danger': emp.status === 'Inactive',
+                          'bg-warning': emp.status === 'On Leave'
+                      }">
+                  {{ emp.status }}
+                </span>
+              </td>
+              <td>${{ emp.salary | number }}</td>
+              
+            </tr>
+          </ng-container>
+          
+          <tr *ngIf="filteredEmployees.length === 0">
+              <td colspan="6" class="text-center text-muted p-4">
+                  No employees found matching your search term.
+              </td>
+          </tr>
+        </tbody>
+        
+      </table>
+    </div>
+  </div>
+</div>
